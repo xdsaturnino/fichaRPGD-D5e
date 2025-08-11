@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Ficha D&D 5e </title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+  .ficha { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+  h2 { margin-top: 0; }
+  label { display: block; margin-top: 10px; }
+  input[type=number], input[type=text] { width: 80px; }
+  button { margin-top: 5px; }
+</style>
+</head>
+<body>
+<div class="ficha">
+  <h2>Ficha D&D 5e </h2>
+  <label>Nome: <input type="text" id="nome"></label>
+  <label>Raça: <input type="text" id="raca"></label>
+  <label>Classe: <input type="text" id="Classe"></label>
+  <h3>Atributos</h3>
+  <label>Força: <input type="number" id="forca" value="10"><button onclick="rolarTeste('forca')">Rolar</button></label>
+  <label>Destreza: <input type="number" id="destreza" value="10"><button onclick="rolarTeste('destreza')">Rolar</button></label>
+  <label>Constituição: <input type="number" id="constituicao" value="10"><button onclick="rolarTeste('constituicao')">Rolar</button></label>
+  <label>Inteligência: <input type="number" id="inteligencia" value="10"><button onclick="rolarTeste('inteligencia')">Rolar</button></label>
+  <label>Sabedoria: <input type="number" id="sabedoria" value="10"><button onclick="rolarTeste('sabedoria')">Rolar</button></label>
+  <label>Carisma: <input type="number" id="carisma" value="10"><button onclick="rolarTeste('carisma')">Rolar</button></label>
+  <h3>Perícias</h3>
+  <label><input type="checkbox" id="atletismoProf" checked> Atletismo<button onclick="rolarPericia('Atletismo', 'forca', 'atletismoProf')">Rolar</button></label>
+  <label><input type="checkbox" id="acrobaciaProf" checked> Acrobacia<button onclick="rolarPericia('Acrobacia', 'destreza', 'acrobaciaProf')">Rolar</button></label>
+  <label><input type="checkbox" id="furtividadeProf" checked> Furtividade<button onclick="rolarPericia('Furtividade', 'destreza', 'furtividadeProf')">Rolar</button></label>
+  <label><input type="checkbox" id="pretidigitacaoProf" checked> Prestidigitação<button onclick="rolarPericia('Prestidigitação', 'destreza', 'pretidigitacaoProf')">Rolar</button></label>
+  <label><input type="checkbox" id="arcanismoProf" checked> Arcanismo<button onclick="rolarPericia('Arcanismo', 'inteligencia', 'investigacaoProf')">Rolar</button></label>
+  <label><input type="checkbox" id="historiaProf" checked> História<button onclick="rolarPericia('História', 'inteligencia', 'historiaProf')">Rolar</button></label>
+  <label><input type="checkbox" id="investigacaoProf" checked> Investigação<button onclick="rolarPericia('Furtividade', 'destreza', 'furtividadeProf')">Rolar</button></label>
+  <label><input type="checkbox" id="naturezaProf" checked> Natureza<button onclick="rolarPericia('Natureza', 'inteligencia', 'naturezaProf')">Rolar</button></label>
+  <label><input type="checkbox" id="religiaoProf" checked> Religião<button onclick="rolarPericia('Religião', 'inteligencia', 'naturezaProf')">Rolar</button></label>
+  <label><input type="checkbox" id="adestraranimaisProf" checked> Adestrar animais<button onclick="rolarPericia('Adestrar animais', 'sabedoria', 'adestraranimaisProf')">Rolar</button></label>
+  <label><input type="checkbox" id="intuicaoProf" checked> Intuição<button onclick="rolarPericia('Intuição', 'sabedoria', 'intuicaoProf')">Rolar</button></label>
+  <label><input type="checkbox" id="medicinaProf" checked> Medicina<button onclick="rolarPericia('Medicina', 'sabedoria', 'medicinaProf')">Rolar</button></label>
+  <label><input type="checkbox" id="percepcaoProf" checked> Percepção<button onclick="rolarPericia('Percepção', 'sabedoria', 'percepcaoProf')">Rolar</button></label>
+  <label><input type="checkbox" id="sobrevivenciaProf" checked> Sobrevivencia<button onclick="rolarPericia('Sobrevivencia', 'sabedoria', 'sobrevivenciaProf')">Rolar</button></label>
+  <label><input type="checkbox" id="enganacaoProf" checked> Enganação<button onclick="rolarPericia('Enganação', 'carisma', 'enganacaoProf')">Rolar</button></label>
+  <label><input type="checkbox" id="intimidacaoProf" checked> Intimidação<button onclick="rolarPericia('Intimidação', 'carisma', 'intimidacaoProf')">Rolar</button></label>
+  <label><input type="checkbox" id="atuacaoProf" checked> Atuação<button onclick="rolarPericia('Atuação', 'carisma', 'atuacaoProf')">Rolar</button></label>
+  <label><input type="checkbox" id="persuacaoProf" checked> Persuação<button onclick="rolarPericia('Persuação', 'carisma', 'persuacaoProf')">Rolar</button></label>
+  
+
+  <h3>Rolagens(remover)</h3>
+  <button onclick="rolarTeste('forca')">Teste de Força</button>
+  <button onclick="rolarTeste('destreza')">Teste de Destreza</button>
+  <button onclick="rolarPericia('Percepção', 'sabedoria', 'percepcaoProf')">Rolar</button>
+  <button onclick="rolarPericia('Furtividade', 'destreza', 'furtividadeProf')">Rolar</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@dice-roller/rpg-dice-roller/lib/umd/bundle.min.js"></script>
+<script>
+const proficiencia = 2; // valor base para nível 1
+
+function mod(atributo) {
+  return Math.floor((atributo - 10) / 2);
+}
+
+function rolarD20ComVantagem(bonus, vantagem=true) {
+  const r1 = new diceRoller.DiceRoll(`1d20+${bonus}`);
+  const r2 = new diceRoller.DiceRoll(`1d20+${bonus}`);
+  let escolhido = vantagem ? Math.max(r1.total, r2.total) : Math.min(r1.total, r2.total);
+  alert(`Rolagens: ${r1.total} e ${r2.total}\nResultado final: ${escolhido}`);
+}
+
+function rolarTeste(atrib) {
+  const valor = parseInt(document.getElementById(atrib).value);
+  const bonus = mod(valor);
+  const vantagem = confirm("Rolar com vantagem? (Cancelar = desvantagem)");
+  rolarD20ComVantagem(bonus, vantagem);
+}
+
+function rolarPericia(nome, atributoBase, profId) {
+  const valorAtrib = parseInt(document.getElementById(atributoBase).value);
+  let bonus = mod(valorAtrib);
+  if (document.getElementById(profId).checked) bonus += proficiencia;
+  const vantagem = confirm(`Rolar ${nome} com vantagem? (Cancelar = desvantagem)`);
+  rolarD20ComVantagem(bonus, vantagem);
+}
+</script>
+</body>
+</html>
